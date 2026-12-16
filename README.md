@@ -1,23 +1,5 @@
 # Search Portfolio
 
-## Setup
-
-1. Copy `.env.example` to `.env.local`.
-2. Set `SESSION_SECRET` to one long random value.
-3. `ADMIN_SETUP_KEY` is optional. Leave it unset for automatic first-time authenticator setup.
-4. Install packages with `npm install`.
-5. Run with `npm run dev` or build with `npm run build && npm start`.
-
-## Pages
-
-- `/` — public portfolio.
-- `/admin/login` — first-time TOTP setup and future admin login.
-- `/admin` — authenticated website editor.
-
-## First login
-
-Open `/admin/login`. When `ADMIN_SETUP_KEY` is not configured, the page automatically generates the Google Authenticator/Authy setup secret. Add it to the authenticator app and enter the current six-digit code.
-
 ## Persistence
 
 Website content, TOTP configuration, uploaded project images, and uploaded songs are written to the deployed server filesystem. Use a persistent Node.js host or VPS where the project directory remains writable. Stateless serverless hosts that discard runtime filesystem writes are not supported without external storage.
