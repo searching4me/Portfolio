@@ -1,0 +1,381 @@
+{
+  "profile": {
+    "name": "Search",
+    "location": "Norway",
+    "age": 20,
+    "role": "Full-stack developer",
+    "studio": "SearcherStudio",
+    "intro": "I'm Search, a 20-year-old full-stack developer from Norway and the founder of SearcherStudio. I build websites, Discord systems, automation tools, real-time trackers, and privacy-focused products.",
+    "overview": "I started building websites and Discord bots when I was 14. At 15–16, I began taking development seriously and focused on improving across frontend, backend, automation, and infrastructure. Today I work on my own products, open-source tools, Discord systems, Roblox integrations, and privacy-focused web platforms.",
+    "focus": [
+      "Privacy-first web products",
+      "Discord infrastructure and automation",
+      "Real-time tracking and data systems",
+      "Game-adjacent tools and integrations"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "value": "github.com/c4nl",
+        "href": "https://github.com/c4nl"
+      },
+      {
+        "label": "Searcher",
+        "value": "searcher.no",
+        "href": "https://searcher.no"
+      },
+      {
+        "label": "Studio",
+        "value": "searcherstudio.no",
+        "href": "https://searcherstudio.no"
+      },
+      {
+        "label": "Roblox",
+        "value": "Profile",
+        "href": "https://www.roblox.com/users/1145987/profile"
+      }
+    ]
+  },
+  "copy": {
+    "heroKicker": "SEARCH / FULL-STACK DEVELOPER / NORWAY",
+    "heroHeadline": [
+      "Search",
+      "FULL-STACK",
+      "DEVELOPER."
+    ],
+    "heroPrimaryAction": "VIEW PROJECTS",
+    "heroSecondaryAction": "CONTACT",
+    "aboutLabel": "ABOUT",
+    "aboutTitle": "About Search.",
+    "aboutCopy": "Background, experience, and the products I work on.",
+    "aboutTimeline": [
+      {
+        "label": "14",
+        "text": "Started building websites and Discord bots."
+      },
+      {
+        "label": "15–16",
+        "text": "Focused on frontend, backend, automation, and product development."
+      },
+      {
+        "label": "NOW",
+        "text": "Founder of SearcherStudio and developer of privacy-focused products, bots, integrations, and open-source tools."
+      }
+    ],
+    "skillsLabel": "SKILLS",
+    "skillsTitle": "Tools & technologies.",
+    "skillsCopy": "Frontend, backend, infrastructure, design, and development tools.",
+    "projectsLabel": "PROJECTS",
+    "projectsTitle": "Selected work.",
+    "projectsCopy": "Products, tools, bots, integrations, and platforms I have built or contributed to.",
+    "contactLabel": "CONTACT",
+    "contactTitle": "Contact Search.",
+    "contactCopy": "GitHub, Searcher, SearcherStudio, and other profiles.",
+    "footerLeft": "SEARCH / NORWAY",
+    "footerRight": "FULL-STACK DEVELOPER"
+  },
+  "theme": {
+    "accent": "#f7b8ff"
+  },
+  "skillGroups": [
+    {
+      "id": "frontend",
+      "label": "Frontend",
+      "years": "5+ years",
+      "description": "Interfaces, responsive systems, component architecture, motion, and product-focused implementation.",
+      "items": [
+        "HTML",
+        "CSS",
+        "TailwindCSS",
+        "React",
+        "React Native",
+        "Next.JS",
+        "Svelte",
+        "Bootstrap",
+        "Unity",
+        "Unreal Engine",
+        "Vue.js",
+        "VuePress"
+      ]
+    },
+    {
+      "id": "backend",
+      "label": "Backend",
+      "years": "6+ years",
+      "description": "APIs, bots, databases, automation workers, real-time integrations, and service infrastructure.",
+      "items": [
+        "JavaScript",
+        "Lua",
+        "TypeScript",
+        "Python",
+        "NodeJS",
+        "MongoDB",
+        "DiscordJS",
+        "C",
+        "C#",
+        "C++",
+        "MySQL",
+        "Bash",
+        ".NET",
+        "GO",
+        "Java",
+        "PHP",
+        "PostgreSQL",
+        "Rust"
+      ]
+    },
+    {
+      "id": "tools",
+      "label": "Other",
+      "years": "Production workflow",
+      "description": "Deployment, version control, hosting, design, testing, infrastructure, and development operations.",
+      "items": [
+        "Git",
+        "Github",
+        "NPM",
+        "Visual Studio Code",
+        "Visual Studio",
+        "Cloudflare",
+        "Vercel",
+        "Linux",
+        "DigitalOcean",
+        "Docker",
+        "Apache",
+        "AWS",
+        "Arduino",
+        "Heroku",
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Adobe XD",
+        "Postman"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "roblox-tracker",
+      "title": "Roblox Tracker",
+      "url": "https://github.com/c4nl/Roblox-Tracker",
+      "role": "Developer",
+      "timeline": "June 2026",
+      "date": "2026-06-01",
+      "summary": "A Node.js tool that watches a Roblox profile and reports changes to friends, inventory, avatar, badges, communities, and presence to Discord in real time.",
+      "description": [
+        "A Node.js tool that watches a single Roblox profile and reports any change to Discord in real time, saving a baseline to a local JSON file and checking the account on a fixed interval.",
+        "Tracks friends, following, display name, username, bio, full inventory across all asset types, avatar, badges, communities, and online presence — posting detailed embeds with clickable links for every change.",
+        "Uses an edited-in-place status message plus per-category change notifications that ping chosen users, and a Discord bot with Force Update and Stop controls.",
+        "If a data source is private or rate-limited, it reports that source as unavailable instead of falsely flagging everything as removed."
+      ],
+      "cover": "/project/Roblox-Tracker.png",
+      "media": [
+        "/project/Roblox-Tracker.png"
+      ],
+      "tags": [
+        "Node.js",
+        "Discord",
+        "Roblox API",
+        "Automation"
+      ],
+      "accent": "#f7b8ff"
+    },
+    {
+      "id": "searcher-studio",
+      "title": "Searcher Studio",
+      "url": "https://searcherstudio.no",
+      "role": "Founder",
+      "timeline": "December 2026 — Present",
+      "date": "2026-12-01",
+      "summary": "A small Norwegian development studio building privacy-first websites and games.",
+      "description": [
+        "A small Norwegian development studio building privacy-first websites.",
+        "Builds fast, minimal, and functional web products with no ads or tracking.",
+        "Focuses on clean architecture, performance, and user-first design.",
+        "Also working on an in-development game alongside web projects."
+      ],
+      "cover": "/project/searcherstudio.png",
+      "media": [
+        "/project/searcherstudio.png"
+      ],
+      "tags": [
+        "Studio",
+        "Privacy",
+        "Web",
+        "Games"
+      ],
+      "accent": "#f7b8ff"
+    },
+    {
+      "id": "soundcloud-auto-blocker",
+      "title": "SoundCloud Auto Blocker",
+      "url": "https://searcher.no",
+      "role": "Developer",
+      "timeline": "June 2026",
+      "date": "2026-06-01",
+      "summary": "A floating Tampermonkey panel that automates bulk follower management on SoundCloud with exclusions, rate-limit handling, and a target follower count.",
+      "description": [
+        "A floating Tampermonkey panel that automates bulk follower management on SoundCloud — with exclusion lists, rate-limit handling, and a target follower count."
+      ],
+      "cover": "/project/sc-blocker.png",
+      "media": [
+        "/project/sc-blocker.png"
+      ],
+      "tags": [
+        "Tampermonkey",
+        "Automation",
+        "SoundCloud",
+        "JavaScript"
+      ],
+      "accent": "#f7b8ff"
+    },
+    {
+      "id": "search-mm-bot",
+      "title": "Search MM Bot",
+      "url": "https://github.com/c4nl/Search-MM-Bot",
+      "role": "Developer",
+      "timeline": "April 2026",
+      "date": "2026-04-01",
+      "summary": "An open-source Discord middleman bot with real multi-chain crypto escrow, automatic payment detection, dispute resolution, full logging, and deal restoration.",
+      "description": [
+        "Search MM Bot is a fully-featured Discord middleman bot built for secure, transparent peer-to-peer crypto trading. It generates real on-chain escrow wallets per deal, monitors incoming payments automatically, and only releases funds once both the sender and receiver have confirmed — eliminating the need for blind trust between parties.",
+        "Inspired by private services like Halal MM Bot, the project was built from scratch to be open, cheaper, and more transparent. It supports nine crypto assets across multiple chains including Bitcoin, Ethereum, Litecoin, Solana, and USDT/USDC on ERC-20, BEP-20, and Solana — with a lower fee structure than existing alternatives.",
+        "Every action inside a deal is logged to both a database and a dedicated Discord channel. If a dispute arises, staff can intervene and force-release funds to the correct party. The bot also features full ticket restoration — if the bot or server is ever deleted, re-inviting it rebuilds every active ticket with all messages replayed via webhook, meaning no deal is ever lost."
+      ],
+      "cover": "/project/search-mm-bot-banner.png",
+      "media": [
+        "/project/search-mm-bot-banner.png"
+      ],
+      "tags": [
+        "Discord",
+        "Crypto",
+        "Escrow",
+        "Multi-chain"
+      ],
+      "accent": "#f7b8ff"
+    },
+    {
+      "id": "searcher-no",
+      "title": "Searcher.no",
+      "url": "https://searcher.no",
+      "role": "Founder & Developer",
+      "timeline": "December 2025 — Present",
+      "date": "2025-12-01",
+      "summary": "A private, invite-only image hosting platform offering secure uploads, fast performance, ad-free sharing, and privacy-focused utilities.",
+      "description": [
+        "Searcher.no is a secure, invite-only image hosting platform built around privacy, discretion, and performance. It allows approved users to upload, store, and share images in a protected environment without ads, tracking, or intrusive analytics.",
+        "Originally inspired by upload.systems, which has since shut down, the project was created to continue the idea of simple, private image hosting. It is a collaborative project between me and a friend who previously used upload.systems, aiming to build a modern and trustworthy alternative.",
+        "Access is restricted through an invite key system, ensuring only trusted members can register. The platform provides fast uploads, reliable infrastructure, secure link sharing, and additional productivity-focused tools — including utilities like Roblox inventory search — all developed with a strict privacy-first philosophy."
+      ],
+      "cover": "/project/searcher.png",
+      "media": [
+        "/project/searcher.png"
+      ],
+      "tags": [
+        "Image Hosting",
+        "Privacy",
+        "Invite-only",
+        "Utilities"
+      ],
+      "accent": "#f7b8ff"
+    },
+    {
+      "id": "discord-selfbot-vc",
+      "title": "Discord Selfbot Voice Controller",
+      "url": "https://github.com/c4nl/discord-selfbot-vc",
+      "role": "Head Developer",
+      "timeline": "December 2025 ",
+      "date": "2025-12-01",
+      "summary": "A configurable Discord selfbot for joining and leaving voice channels through text commands with real-time console status.",
+      "description": [
+        "A Discord selfbot that allows authorized users to join and leave voice channels via simple text commands, with real-time console logging of the bot's current status.",
+        "Built with Node.js using discord.js-selfbot-v13 and @discordjs/voice, providing a lightweight and configurable voice automation tool for personal or private Discord servers.",
+        "Designed for personal automation and controlled private-server workflows while maintaining clear console feedback for monitoring activity."
+      ],
+      "cover": "/project/WindowsTerminal_BmNS66tmOZ.png",
+      "media": [
+        "/project/WindowsTerminal_BmNS66tmOZ.png"
+      ],
+      "tags": [
+        "Discord",
+        "Voice",
+        "Node.js",
+        "Automation"
+      ],
+      "accent": "#f7b8ff"
+    },
+    {
+      "id": "discord-guild-tag-rotator",
+      "title": "Discord Guild Tag Rotator",
+      "url": "https://github.com/c4nl/DIscord-Guild-tag-rotator",
+      "role": "Head Developer",
+      "timeline": "November 2025 ",
+      "date": "2025-11-01",
+      "summary": "A Discord selfbot that rotates guild profile badges and colors at configurable intervals with live webhook updates.",
+      "description": [
+        "A selfbot tool that automatically rotates a Discord guild's profile badge and colors at configurable intervals, updating a single webhook with current and upcoming rotation information.",
+        "Built with Node.js using discord.js-selfbot-v13, Axios for HTTP requests, and Chalk for console styling, providing a live terminal display for uptime, countdowns, and badge/color changes.",
+        "Built for communities that want dynamic profile presentation while maintaining clear operational status in a Discord channel."
+      ],
+      "cover": "/project/WindowsTerminal_IzlkDRs7jS.png",
+      "media": [
+        "/project/WindowsTerminal_IzlkDRs7jS.png"
+      ],
+      "tags": [
+        "Discord",
+        "Webhooks",
+        "Node.js",
+        "Automation"
+      ],
+      "accent": "#f7b8ff"
+    },
+    {
+      "id": "roblox-discord-relay",
+      "title": "Roblox to Discord Relay",
+      "url": "https://github.com/c4nl/Roblox-to-Discord-Relay",
+      "role": "Head Developer",
+      "timeline": "November 2025 ",
+      "date": "2025-11-01",
+      "summary": "A two-way Roblox and Discord chat relay that moves messages between the game and a Discord server in real time.",
+      "description": [
+        "A two-way chat integration between Roblox and Discord, allowing player messages in Roblox to be sent to a Discord channel and Discord messages to appear in Roblox in real time.",
+        "Built with a Node.js relay server, a Discord bot, and Roblox scripts that communicate through webhooks and HTTP requests, with localhost development support through ngrok.",
+        "Designed for communities that want to bridge in-game communication with Discord without forcing users to monitor two separate channels."
+      ],
+      "cover": "/project/Photos_66j8vbd5so.png",
+      "media": [
+        "/project/Photos_66j8vbd5so.png"
+      ],
+      "tags": [
+        "Roblox",
+        "Discord",
+        "Relay",
+        "Webhooks"
+      ],
+      "accent": "#f7b8ff"
+    },
+    {
+      "id": "offshore-cat",
+      "title": "Offshore.cat",
+      "url": "https://offshore.cat",
+      "role": "Front-end Developer",
+      "timeline": "October 2022 ",
+      "date": "2022-10-01",
+      "summary": "Front-end development for a privacy-focused directory of offshore hosting, domains, email, CDN, and WAF providers.",
+      "description": [
+        "Offshore.cat is a comprehensive resource that lists offshore services, including hosting, domain registration, email services, CDN, and WAF solutions. It provides detailed reviews of providers categorized as trusted, verified, or unreliable based on user experiences.",
+        "The platform focuses on privacy-centric and uncensored services, making it a practical directory for users seeking anonymity and secure offshore infrastructure.",
+        "It includes rankings and information across a wide range of offshore providers, including services that accept cryptocurrency for added privacy. I work on the front-end and do not speak on behalf of the site's owners."
+      ],
+      "cover": "/project/offshore-cat-ui.png",
+      "media": [
+        "/project/offshore-cat-ui.png"
+      ],
+      "tags": [
+        "Frontend",
+        "Directory",
+        "Privacy",
+        "Infrastructure"
+      ],
+      "accent": "#f7b8ff"
+    }
+  ]
+}

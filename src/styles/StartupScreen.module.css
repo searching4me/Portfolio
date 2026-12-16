@@ -1,0 +1,329 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), 0.09), transparent 27%),
+    #020403;
+  transition: opacity 0.45s var(--ease), visibility 0.45s;
+}
+
+.screen::before,
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.screen::before {
+  background: conic-gradient(from 180deg at 50% 50%, transparent, rgba(var(--accent-rgb), .055), transparent 28%, rgba(var(--accent-rgb), .035), transparent 58%);
+  animation: introAurora 24s linear infinite;
+}
+
+.screen::after {
+  background: radial-gradient(circle at center, transparent 34%, rgba(0,0,0,.56) 100%);
+}
+
+.starting {
+  animation: startupExit 0.78s var(--ease) 0.72s forwards;
+}
+
+.starting .core {
+  animation: coreCollapse .82s var(--ease) .58s forwards;
+}
+
+.grid {
+  position: absolute;
+  inset: -24%;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb), 0.048) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.048) 1px, transparent 1px);
+  background-size: 58px 58px;
+  transform: perspective(720px) rotateX(68deg) translateY(15%);
+  transform-origin: center;
+  mask-image: linear-gradient(to bottom, transparent, black 38%, transparent 86%);
+  animation: gridMove 8s linear infinite;
+}
+
+.scan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to bottom, transparent 48%, rgba(var(--accent-rgb), 0.11) 50%, transparent 52%);
+  transform: translateY(-110%);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: scanMove 5.2s linear infinite;
+}
+
+.cornerTop,
+.cornerBottom {
+  position: absolute;
+  z-index: 4;
+  left: 28px;
+  color: var(--faint);
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+.cornerTop { top: 28px; }
+.cornerBottom { bottom: 28px; }
+
+.core {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: min(92vw, 760px);
+  min-height: 520px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform-style: preserve-3d;
+}
+
+.orbit {
+  position: absolute;
+  width: min(62vw, 430px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  border-radius: 50%;
+  animation: orbitSpin 18s linear infinite;
+}
+
+.orbit::before,
+.orbit::after {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border: 1px dashed rgba(var(--accent-rgb), 0.12);
+  border-radius: 50%;
+  animation: orbitSpin 12s linear infinite reverse;
+}
+
+.orbit::after {
+  inset: 31%;
+  border-style: solid;
+  animation-duration: 8s;
+  animation-direction: normal;
+}
+
+.orbit span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 18px var(--accent);
+  animation: satellitePulse 2.4s ease-in-out infinite;
+}
+
+.orbit span:nth-child(1) { top: 4%; left: 47%; }
+.orbit span:nth-child(2) { top: 70%; left: 6%; animation-delay: -.8s; }
+.orbit span:nth-child(3) { top: 74%; right: 7%; animation-delay: -1.6s; }
+
+.eyebrow,
+.status {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: 0.18em;
+}
+
+.eyebrow {
+  color: var(--accent);
+  animation: introMeta .8s var(--ease) .08s both;
+}
+
+.title {
+  font-family: "Electro Garden", var(--font-display);
+  position: relative;
+  z-index: 3;
+  margin: 14px 0 12px;
+  font-size: clamp(2.8rem, 7.6vw, 5rem);
+  font-weight: 640;
+  line-height: 0.92;
+  letter-spacing: -0.052em;
+  text-shadow: 0 0 50px rgba(var(--accent-rgb), 0.12);
+  animation: introTitle 1s var(--ease) .15s both;
+}
+
+.title span {
+  font-family: "Electro Garden", var(--font-display);
+  position: relative;
+  z-index: 2;
+}
+
+.title::before,
+.title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.title::before {
+  color: var(--accent);
+  clip-path: inset(0 0 58% 0);
+}
+
+.title::after {
+  color: var(--accent);
+  clip-path: inset(52% 0 0 0);
+}
+
+.title:hover::before {
+  animation: glitchTop .5s steps(2, end);
+}
+
+.title:hover::after {
+  animation: glitchBottom .5s steps(2, end);
+}
+
+.status {
+  color: var(--muted);
+  animation: introMeta .8s var(--ease) .32s both;
+}
+
+.signal {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  height: 26px;
+  align-items: center;
+  gap: 5px;
+  margin-top: 22px;
+  opacity: .55;
+}
+
+.signal i {
+  width: 2px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--accent);
+  animation: signalBar .85s ease-in-out infinite alternate;
+}
+
+.signal i:nth-child(2) { animation-delay: -.2s; }
+.signal i:nth-child(3) { animation-delay: -.5s; }
+.signal i:nth-child(4) { animation-delay: -.1s; }
+.signal i:nth-child(5) { animation-delay: -.65s; }
+
+.initialize {
+  position: relative;
+  z-index: 4;
+  width: 218px;
+  height: 56px;
+  margin-top: 22px;
+  overflow: hidden;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: rgba(7, 13, 11, 0.72);
+  cursor: pointer;
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  transition: color 0.35s, border-color 0.35s, transform 0.35s var(--ease), box-shadow .35s;
+  animation: introMeta .8s var(--ease) .42s both;
+}
+
+.initialize::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.initialize i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(-105%) skewX(-18deg);
+  background: var(--accent);
+  transition: transform 0.52s var(--ease);
+}
+
+.initialize:hover {
+  color: #00100a;
+  border-color: var(--accent);
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 18px 45px rgba(0,0,0,.34), 0 0 32px rgba(var(--accent-rgb), .11);
+}
+
+.initialize:hover i {
+  transform: translateX(0) skewX(0);
+}
+
+.initialize:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+
+.progress {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 4;
+  width: min(360px, calc(100vw - 56px));
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s, transform .4s var(--ease);
+}
+
+.starting .progress {
+  opacity: 1;
+  transform: none;
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font: 500 9px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+}
+
+.progressTrack {
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent));
+  box-shadow: 0 0 14px var(--accent);
+}
+
+@keyframes gridMove { to { background-position: 0 116px, 116px 0; } }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+@keyframes scanMove { to { transform: translateY(110%); } }
+@keyframes introAurora { to { transform: rotate(360deg) scale(1.08); } }
+@keyframes introTitle { from { opacity: 0; filter: blur(14px); transform: translateY(52px) scale(.92); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes introMeta { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes satellitePulse { 50% { opacity: .3; transform: scale(.65); } }
+@keyframes signalBar { to { height: 25px; opacity: 1; } }
+@keyframes glitchTop { 0%,100% { opacity:0; transform:none; } 20%,60% { opacity:.75; transform:translate(-.025em,-.015em); } 40%,80% { opacity:.25; transform:translate(.035em,.01em); } }
+@keyframes glitchBottom { 0%,100% { opacity:0; transform:none; } 20%,60% { opacity:.6; transform:translate(.03em,.018em); } 40%,80% { opacity:.2; transform:translate(-.02em,-.012em); } }
+@keyframes coreCollapse { to { opacity: 0; filter: blur(18px); transform: scale(1.24); } }
+@keyframes startupExit { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+@media (max-width: 600px) {
+  .core { min-height: 420px; }
+  .title { font-size: clamp(2.55rem, 13vw, 3.8rem); }
+  .cornerTop, .cornerBottom { left: 16px; }
+  .cornerTop { top: 18px; }
+  .cornerBottom { bottom: 18px; }
+  .progress { right: 16px; bottom: 18px; }
+}

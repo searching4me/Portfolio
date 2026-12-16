@@ -1,0 +1,27 @@
+{
+  "name": "search-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 30900",
+    "build": "next build",
+    "start": "next start -p 30900",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "animejs": "^4.5.0",
+    "music-metadata": "11.14.0",
+    "next": "^16.3.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

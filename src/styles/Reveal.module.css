@@ -1,0 +1,55 @@
+.reveal {
+  opacity: 0;
+  clip-path: inset(0 0 18% 0 round 18px);
+  filter: blur(10px) saturate(0.82);
+  transform: translate3d(0, 48px, 0) scale(0.985);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.72s var(--ease) var(--reveal-delay),
+    filter 0.92s var(--ease) var(--reveal-delay),
+    transform 0.98s var(--ease) var(--reveal-delay),
+    clip-path 1.08s var(--ease) var(--reveal-delay);
+  will-change: opacity, filter, transform, clip-path;
+}
+
+.reveal[data-variant="wipe"] {
+  clip-path: inset(0 0 100% 0 round 16px);
+  filter: blur(4px);
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal[data-variant="left"] {
+  clip-path: inset(0 12% 0 0 round 18px);
+  transform: translate3d(-54px, 20px, 0) scale(0.985);
+}
+
+.reveal[data-variant="right"] {
+  clip-path: inset(0 0 0 12% round 18px);
+  transform: translate3d(54px, 20px, 0) scale(0.985);
+}
+
+.reveal[data-variant="scale"] {
+  clip-path: inset(7% 7% 7% 7% round 24px);
+  filter: blur(12px) saturate(0.72);
+  transform: perspective(1200px) translate3d(0, 36px, 0) scale(0.94) rotateX(4deg);
+}
+
+.visible,
+.reveal[data-variant="wipe"].visible,
+.reveal[data-variant="left"].visible,
+.reveal[data-variant="right"].visible,
+.reveal[data-variant="scale"].visible {
+  opacity: 1;
+  filter: none;
+  clip-path: inset(0 round 0);
+  transform: none;
+}
+
+:global(html[data-anime-motion="true"]) .reveal {
+  opacity: 1;
+  filter: none;
+  clip-path: inset(0);
+  transform: none;
+  transition: none;
+  will-change: transform, opacity, filter;
+}

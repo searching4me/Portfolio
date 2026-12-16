@@ -1,0 +1,101 @@
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(150px, 0.45fr) minmax(0, 1.1fr) minmax(260px, 0.55fr);
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 38%;
+  height: 1px;
+  transform: scaleX(.12);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), .42), transparent);
+  transition: transform 1.15s var(--ease);
+}
+
+.meta {
+  display: flex;
+  gap: 14px;
+  color: var(--accent);
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.13em;
+  translate: 0 calc(var(--section-progress, 0) * -8px);
+  transition: translate .16s linear;
+}
+
+.header h2 {
+  margin: -0.13em 0 0;
+  max-width: 760px;
+  font-size: clamp(1.8rem, 2.8vw, 3rem);
+  font-weight: 680;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  translate: 0 calc(var(--section-progress, 0) * -14px);
+  transition: translate .16s linear;
+  will-change: translate;
+}
+
+.word {
+  --word-index: 0;
+  display: inline-block;
+  margin-right: .24em;
+  transform-origin: 50% 100%;
+  translate: 0 calc(var(--scene-progress, 0) * -19px);
+  rotate: 1 0 0 calc(var(--scene-progress, 0) * -8deg);
+  will-change: transform, translate, rotate, filter;
+}
+
+:global([data-reveal-visible="true"]) .word {
+  animation: wordResolve 1.05s var(--ease-snap) calc(80ms + var(--word-index) * 95ms) both;
+}
+
+:global(html[data-anime-motion="true"]) .word {
+  animation: none;
+}
+
+.header > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  translate: 0 calc(var(--section-progress, 0) * 9px);
+  transition: translate .16s linear;
+  will-change: translate;
+}
+
+:global([data-reveal-visible="true"]) .header::after {
+  transform: scaleX(1);
+}
+
+@keyframes wordResolve {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: perspective(700px) translateY(.72em) rotateX(-88deg) scale(.82);
+  }
+  58% {
+    opacity: 1;
+    filter: blur(0);
+    transform: perspective(700px) translateY(-.08em) rotateX(9deg) scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .header { grid-template-columns: 1fr; gap: 24px; }
+  .header h2 { max-width: 800px; }
+  .header > p { max-width: 620px; }
+}

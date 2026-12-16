@@ -1,0 +1,300 @@
+.card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  position: relative;
+  height: 432px;
+  min-height: 432px;
+  max-height: 432px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(8, 13, 11, 0.92);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.18);
+  transform: perspective(1300px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+  translate: 0 calc(var(--scene-progress, 0) * 44px);
+  rotate: 1 0 0 calc(var(--scene-progress, 0) * -7deg);
+  scale: calc(.955 + var(--scene-focus, 1) * .045);
+  transform-style: preserve-3d;
+  transition: border-color .28s, transform .16s ease-out, box-shadow .35s var(--ease), translate .08s linear, rotate .08s linear, scale .08s linear;
+  will-change: transform, translate, rotate, scale;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 5;
+  opacity: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--holo-angle, 0deg) at var(--mouse-x) var(--mouse-y),
+    transparent,
+    rgba(var(--accent-rgb), .85),
+    transparent 28%
+  );
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+.card:hover::after {
+  opacity: .78;
+  animation: holographicBorder 2.4s linear infinite;
+}
+
+:global([data-reveal-visible="true"]) .card {
+  animation: cardLand .92s var(--ease-snap) both;
+}
+
+:global(html[data-anime-motion="true"]) .card {
+  animation: none;
+}
+
+.card:hover {
+  border-color: rgba(var(--accent-rgb), .42);
+  box-shadow: 0 28px 78px rgba(0, 0, 0, 0.38);
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(var(--accent-rgb), .12), transparent 34%);
+  pointer-events: none;
+  transition: opacity .28s;
+}
+
+.card:hover .spotlight { opacity: 1; }
+
+.open {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-rows: 210px minmax(0, 1fr);
+  padding: 0;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.media {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #080c0a;
+}
+
+
+.mediaPlaceholder {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(var(--accent-rgb), .12), transparent 34%),
+    linear-gradient(135deg, rgba(var(--accent-rgb), .05), rgba(255, 255, 255, .015));
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.002);
+  translate: 0 calc(var(--scene-progress, 0) * -28px);
+  filter: saturate(.9) contrast(1.04) brightness(.86);
+  transition: transform .7s var(--ease), filter .45s ease, translate .08s linear;
+}
+
+.card:hover .mediaPlaceholder {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(var(--accent-rgb), .12), transparent 34%),
+    linear-gradient(135deg, rgba(var(--accent-rgb), .05), rgba(255, 255, 255, .015));
+}
+
+.card:hover .media img {
+  transform: scale(1.045);
+  filter: saturate(1) contrast(1.05) brightness(.96);
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: -35% 0 auto;
+  z-index: 2;
+  height: 34%;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent, rgba(var(--accent-rgb), .13), transparent);
+  transform: skewY(-5deg);
+  pointer-events: none;
+}
+
+.card:hover .media::after {
+  animation: projectScan 1.15s var(--ease) both;
+}
+
+.mediaShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 6, 5, .12) 35%, rgba(3, 6, 5, .72) 100%),
+    linear-gradient(90deg, rgba(3, 6, 5, .34), transparent 48%);
+  pointer-events: none;
+}
+
+.topline {
+  position: absolute;
+  left: 18px;
+  right: 58px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  color: rgba(255,255,255,.82);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0,0,0,.9);
+}
+
+.arrow {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 10px;
+  background: rgba(4, 8, 6, .68);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  transition: color .24s, border-color .24s, background .24s, transform .35s var(--ease);
+}
+
+.arrow svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card:hover .arrow {
+  color: #03110c;
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 21px 22px 20px;
+}
+
+.body h3 {
+  margin: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  font-size: clamp(1.2rem, 1.55vw, 1.55rem);
+  font-weight: 620;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  transition: color .24s, transform .35s var(--ease);
+}
+
+.card:hover .body h3 {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.body > p {
+  display: -webkit-box;
+  margin: 13px 0 15px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: .81rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tags {
+  display: flex;
+  max-height: 28px;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  overflow: hidden;
+}
+
+.tags span {
+  padding: 6px 8px;
+  color: #b8c8c1;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .57rem;
+  font-weight: 650;
+  line-height: 1;
+  transition: border-color .25s, color .25s;
+}
+
+.card:hover .tags span {
+  color: var(--text);
+  border-color: rgba(var(--accent-rgb), .28);
+}
+
+@keyframes projectScan {
+  15% { opacity: .65; }
+  100% { inset-block-start: 112%; opacity: 0; }
+}
+
+@property --holo-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes holographicBorder {
+  to { --holo-angle: 360deg; }
+}
+
+@keyframes cardLand {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) translateY(52px) rotateX(9deg) scale(.94);
+  }
+  62% {
+    opacity: 1;
+    transform: perspective(1100px) translateY(-5px) rotateX(-1.5deg) scale(1.01);
+  }
+}
+
+@media (max-width: 700px) {
+  .card {
+    height: 408px;
+    min-height: 408px;
+    max-height: 408px;
+    transform: none !important;
+  }
+
+  .open { grid-template-rows: 196px minmax(0, 1fr); }
+  .body { padding: 19px; }
+}

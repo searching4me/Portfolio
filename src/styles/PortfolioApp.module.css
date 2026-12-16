@@ -1,0 +1,28 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  overflow: clip;
+}
+
+.main {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(.985) translateY(28px);
+  clip-path: inset(0 0 10% 0);
+  pointer-events: none;
+  transition:
+    opacity 0.8s var(--ease),
+    filter 1.05s var(--ease),
+    transform 1.15s var(--ease),
+    clip-path 1.15s var(--ease);
+}
+
+.app[data-entered="true"] .main {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  clip-path: inset(0);
+  pointer-events: auto;
+}
